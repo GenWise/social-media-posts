@@ -106,7 +106,9 @@ def send_email(subject, html_body):
     payload = json.dumps({
         "api_key": SMTP2GO_API_KEY,
         "to": [TO_EMAIL],
-        "sender": FROM_EMAIL,
+        # Not his own address: Gmail shows that as "me", whatever the name (2 Dec 2026).
+        "sender": "GenWise Social Media <rajeshalerts@genwise.in>",
+        "custom_headers": [{"header": "Reply-To", "value": FROM_EMAIL}],
         "subject": subject,
         "html_body": html_body,
     }).encode()
